@@ -45,7 +45,7 @@
 
     <section id="projets">
       <h2 data-i18n="projects.title">Projets</h2>
-      <p class="lead" data-i18n="projects.lead">Deux projets d'équipe, chacun documenté par un rapport : ce que nous avons fait, ce que j'ai fait, et ce que ça a donné. Cliquez sur une image pour l'agrandir.</p>
+      <p class="lead" data-i18n="projects.lead">Des projets d'équipe et des projets individuels, chacun documenté par un rapport : ce que nous avons fait, ce que j'ai fait, et ce que ça a donné. Cliquez sur une image pour l'agrandir.</p>
 
       <article class="project">
         <h3 data-i18n="eco.title">Eco-Vision : classification d'images satellites</h3>
@@ -104,7 +104,52 @@
         </p>
       </article>
 
-      <p class="more" data-i18n="more.text">D'autres projets seront ajoutés ici.</p>
+      <article class="project">
+        <h3 data-i18n="lg.title">Modélisation et asservissement d'un train d'atterrissage hydraulique</h3>
+        <p class="meta" data-i18n="lg.meta">IPSA, projet individuel (TP Au421), avril 2026</p>
+        <ul class="chips"><li>Simcenter Amesim</li><li>MATLAB</li><li>PID</li></ul>
+        <div class="figs">
+          <figure>
+            <img class="zoom" src="assets/landing-gear-step.png" width="769" height="509" alt="Réponse en boucle fermée à une consigne de 500 mm : le vérin atteint la consigne et la tient, avec de petites ondulations" data-i18n-alt="lg.fig1.alt">
+            <figcaption data-i18n="lg.fig1.cap">Consigne de 500 mm en boucle fermée</figcaption>
+          </figure>
+          <figure>
+            <img class="zoom" src="assets/landing-gear-sine.png" width="769" height="491" alt="Suivi d&#x27;une consigne sinusoïdale de 0,1 Hz par le vérin sur 100 secondes" data-i18n-alt="lg.fig2.alt">
+            <figcaption data-i18n="lg.fig2.cap">Suivi d'une sinusoïde de 0,1 Hz</figcaption>
+          </figure>
+        </div>
+        <div class="story">
+          <h4 data-i18n="lbl.problem">Le problème</h4>
+          <p data-i18n="lg.problem">Un vérin hydraulique doit manœuvrer un train d'atterrissage de 290 kg·m² d'inertie : assez de force (25 kN sous 206 bar) et de vitesse (800 mm/s), mais sans oscillations ni pics d'effort qui fatiguent la structure.</p>
+          <h4 data-i18n="lbl.me">Ce que j'ai fait</h4>
+          <p data-i18n="lg.me">J'ai dimensionné le vérin (alésage 41,67 mm, tige 13,86 mm, soit 25 kN sous 206 bar) et le débit de la servovalve (58,3 L/min). J'ai modélisé l'ensemble sous Simcenter Amesim et simulé en boucle ouverte, puis ajouté un capteur de position et un PID réglé sous MATLAB.</p>
+          <h4 data-i18n="lbl.result">Résultat</h4>
+          <p data-i18n="lg.result">En boucle ouverte, le vérin fournit la force demandée mais le système est très peu amorti : oscillations, surcharge d'effort, et arrêt à un équilibre mécanique au lieu de la position voulue. Avec le PID (Kp = 12,63 ; Ki = 1,11 ; Kd = −0,097), le système atteint et tient une consigne de 500 mm, avec de petites ondulations dues à la résonance hydraulique (environ 103 Hz), et suit une consigne sinusoïdale de 0,1 Hz, avec un léger aplatissement des crêtes quand la servovalve sature.</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3 data-i18n="fq.title">Qualités de vol de l'avion d'entraînement D1</h3>
+        <p class="meta" data-i18n="fq.meta">IPSA, projet individuel, mécanique du vol</p>
+        <ul class="chips"><li>MATLAB</li><li>Simulink</li><li>MIL-F-8785C</li></ul>
+        <div class="figs">
+          <figure class="wide">
+            <img class="zoom" src="assets/d1-simulink.png" width="944" height="377" alt="Modèle Simulink de l&#x27;avion D1 : une branche longitudinale et une branche latérale, chacune avec ses entrées de commande et ses sorties d&#x27;état" data-i18n-alt="fq.fig.alt">
+            <figcaption data-i18n="fq.fig.cap">Modèle Simulink du D1 (deux sous-systèmes découplés)</figcaption>
+          </figure>
+        </div>
+        <div class="story">
+          <h4 data-i18n="lbl.problem">Le problème</h4>
+          <p data-i18n="fq.problem">Vérifier si un avion d'entraînement, le D1, est sûr et agréable à piloter : stabilité de ses modes naturels et conformité à la norme militaire MIL-F-8785C, sans système d'augmentation de stabilité.</p>
+          <h4 data-i18n="lbl.me">Ce que j'ai fait</h4>
+          <p data-i18n="fq.me">J'ai construit les modèles linéaires longitudinal et latéral en espace d'état à partir des coefficients aérodynamiques fournis, extrait les modes propres sous MATLAB et comparé chacun aux niveaux de qualité de vol de la norme. J'ai étudié un amortisseur de lacet, puis recoupé les résultats avec un modèle Simulink.</p>
+          <h4 data-i18n="lbl.result">Résultat</h4>
+          <p data-i18n="fq.result">Les modes longitudinaux sont de niveau 1 (courte période : 3,11 rad/s, amortissement 0,72 ; phugoïde : période 43 s, amortissement 0,063). En latéral, le roulis (0,43 s) et la spirale sont conformes, mais le roulis hollandais (1,46 rad/s, amortissement 0,058) est de niveau 2 en catégorie A, juste sous le seuil de 0,08. Un amortisseur de lacet, de gain estimé à 30 s, l'amènerait à 0,15. Le modèle Simulink retrouve les résultats MATLAB à moins de 0,5 %.</p>
+          <p class="limit" data-i18n="fq.limit">Limites : un seul point de vol (niveau de la mer, vol rectiligne en palier), un modèle linéaire valable pour de petites perturbations, et des données aérodynamiques non vérifiées par des essais en vol ou en soufflerie.</p>
+        </div>
+      </article>
+
+      <p class="more" data-i18n="more.text">D'autres projets seront ajoutés ici, dont un projet ROS2 / Gazebo.</p>
     </section>
 
     <section id="parcours">
