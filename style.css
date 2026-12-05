@@ -72,6 +72,12 @@ figcaption { font-size: 14px; color: var(--soft); margin-top: 6px; }
 .limit { margin-top: 12px !important; padding-left: 12px; border-left: 3px solid var(--accent); }
 .links { display: flex; gap: 20px; flex-wrap: wrap; margin: 24px 0 0; font-weight: 700; }
 .links a:hover { color: var(--accent); }
+.others { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 28px; }
+.others article { background: rgba(255,255,255,.75); border: 1px solid var(--line); padding: 18px 20px; }
+.others h4 { margin: 0 0 6px; font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.others p { margin: 0 0 10px; }
+.others .chips { margin: 0; }
+h3.sub { font-size: 28px; margin: 40px 0 16px; }
 .more { border: 1px dashed var(--line); padding: 16px 20px; color: var(--soft); }
 
 .timeline { list-style: none; padding: 0; margin: 28px 0 0; border-left: 2px solid var(--ink); }
@@ -102,5 +108,5 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   .info { grid-template-columns: 1fr 1fr; }
   .info .cell, .info .cell.wide, .info .cell:nth-child(5), .info .cell:nth-child(6) { grid-column: span 2; }
   .project { padding: 18px; }
-  .figs { grid-template-columns: 1fr; }
+  .figs, .others { grid-template-columns: 1fr; }
 }
