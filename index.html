@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yanis Gaoui · IA &amp; Data Science</title>
+  <meta name="description" content="Yanis Gaoui, élève ingénieur IPSA : stage IA / Machine Learning à partir de février 2027.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -11,13 +12,133 @@
 </head>
 <body id="top">
   <header>
-    <div class="lang" role="group" aria-label="Language">
-      <button id="lang-fr" type="button">FR</button>
-      <button id="lang-en" type="button">EN</button>
-    </div>
+    <a class="brand" href="#top">Y. Gaoui</a>
+    <nav>
+      <a href="#projets" data-i18n="nav.projects">Projets</a>
+      <a href="#parcours" data-i18n="nav.path">Parcours</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lang-fr" type="button">FR</button>
+        <button id="lang-en" type="button">EN</button>
+      </div>
+    </nav>
   </header>
-  <main></main>
-  <footer></footer>
+
+  <main>
+    <section class="hero">
+      <h1>Yanis<br>Gaoui</h1>
+      <p class="intro" data-i18n="hero.intro">Élève ingénieur en 5e année à l'IPSA, spécialisé en systèmes spatiaux et instrumentation, avec une double compétence en Python, science des données, Big Data et Machine Learning. Je cherche un stage de 6 mois à partir de février 2027 en science des données / intelligence artificielle.</p>
+      <dl class="info">
+        <div class="cell wide"><dt data-i18n="info.search.l">Recherche</dt><dd data-i18n="info.search.v">Stage IA / Machine Learning – science des données</dd></div>
+        <div class="cell"><dt data-i18n="info.from.l">À partir de</dt><dd data-i18n="info.from.v">Février 2027</dd></div>
+        <div class="cell"><dt data-i18n="info.duration.l">Durée</dt><dd data-i18n="info.duration.v">6 mois</dd></div>
+        <div class="cell"><dt data-i18n="info.school.l">École</dt><dd data-i18n="info.school.v">IPSA, Ivry-sur-Seine · HUST, Hanoï</dd></div>
+        <div class="cell"><dt data-i18n="info.langs.l">Langues</dt><dd data-i18n="info.langs.v">Français, anglais (TOEIC 970/990), allemand courant</dd></div>
+        <div class="cell"><dt data-i18n="info.mobility.l">Mobilité</dt><dd data-i18n="info.mobility.v">France et international</dd></div>
+      </dl>
+      <p class="actions">
+        <a class="btn primary" href="assets/GAOUI_Yanis_Resume_Space_FR.pdf" download data-i18n="btn.cv">Télécharger mon CV</a>
+        <a class="btn" href="https://www.linkedin.com/in/yanis-gaoui-491a37198/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/ultimatoros-hash" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </section>
+
+    <section id="projets">
+      <h2 data-i18n="projects.title">Projets</h2>
+      <p class="lead" data-i18n="projects.lead">Deux projets d'équipe, chacun documenté par un rapport : ce que nous avons fait, ce que j'ai fait, et ce que ça a donné. Cliquez sur une image pour l'agrandir.</p>
+
+      <article class="project">
+        <h3 data-i18n="eco.title">Eco-Vision : classification d'images satellites</h3>
+        <p class="meta" data-i18n="eco.meta">HUST Hanoï, projet d'équipe (5 étudiants), janvier 2026</p>
+        <ul class="chips"><li>Python</li><li>TensorFlow / Keras</li><li>MobileNetV2</li><li>scikit-learn</li><li>Grad-CAM</li><li>LIME</li><li>Streamlit</li></ul>
+        <div class="figs">
+          <figure>
+            <img class="zoom" src="assets/eco-vision-rf-confusion.png" width="1026" height="748" alt="Matrice de confusion du Random Forest : 96,9 % de précision globale, toutes les classes au-dessus de 93 %" data-i18n-alt="eco.fig1.alt">
+            <figcaption data-i18n="eco.fig1.cap">Random Forest : 96,9 % sur données propres</figcaption>
+          </figure>
+          <figure>
+            <img class="zoom" src="assets/eco-vision-cnn-confusion.png" width="727" height="514" alt="Matrice de confusion du réseau MobileNetV2 : 47,3 % de la neige bien classée, 36,0 % classée comme de l'eau" data-i18n-alt="eco.fig2.alt">
+            <figcaption data-i18n="eco.fig2.cap">MobileNetV2 : la neige est confondue avec l'eau</figcaption>
+          </figure>
+        </div>
+        <div class="story">
+          <h4 data-i18n="lbl.problem">Le problème</h4>
+          <p data-i18n="eco.problem">Classer automatiquement des images satellites RGB en cinq milieux (désert, forêt, neige, ville, eau), alors que certains se ressemblent beaucoup vus d'en haut.</p>
+          <h4 data-i18n="lbl.team">Ce que nous avons fait</h4>
+          <p data-i18n="eco.team">Un réseau MobileNetV2 entraîné avec du bruit de capteur et de la diffusion atmosphérique simulés, comparé à un Random Forest de référence, avec une validation croisée à 5 plis.</p>
+          <h4 data-i18n="lbl.me">Ce que j'ai fait</h4>
+          <p data-i18n="eco.me">Une interface Streamlit qui affiche la prédiction du modèle, un tableau de bord pour suivre ses sorties, et des modules d'explicabilité (Grad-CAM, LIME) pour juger la fiabilité des prédictions.</p>
+          <h4 data-i18n="lbl.result">Résultat</h4>
+          <p data-i18n="eco.result">Le Random Forest atteint 96,9 % sur des données propres mais manque de robustesse ; le réseau MobileNetV2 plafonne à 79,7 % mais résiste mieux aux perturbations. Point faible mesuré : le rappel de la neige n'est que de 47,3 %, et 36,0 % des échantillons de neige sont classés comme de l'eau, car à 4,77 m par pixel les deux ont très peu de texture.</p>
+        </div>
+        <p class="links">
+          <a href="https://github.com/ultimatoros-hash/satellite-capstone" target="_blank" rel="noopener" data-i18n="eco.repo">Code sur GitHub</a>
+          <a href="https://www.researchgate.net/publication/415631054_Eco-Vision_Robust_Satellite_Land_Cover_Classification_via_Physics-Informed_Deep_Learning" target="_blank" rel="noopener" data-i18n="eco.report">Rapport (ResearchGate)</a>
+        </p>
+      </article>
+
+      <article class="project">
+        <h3 data-i18n="fraud.title">Détection de fraude bancaire en temps réel</h3>
+        <p class="meta" data-i18n="fraud.meta">HUST Hanoï, projet d'équipe (6 étudiants), janvier 2026</p>
+        <ul class="chips"><li>Python</li><li>Apache Kafka</li><li>Apache Spark</li><li>MongoDB</li><li>Docker</li><li>Kubernetes</li></ul>
+        <div class="figs">
+          <figure class="wide">
+            <img class="zoom" src="assets/fraud-architecture.svg" width="760" height="300" alt="Schéma de l'architecture Lambda : le générateur envoie les transactions à Kafka, qui alimente Spark Streaming et Spark batch, puis MongoDB et le tableau de bord" data-i18n-alt="fraud.fig.alt">
+            <figcaption data-i18n="fraud.fig.cap">Architecture Lambda du projet</figcaption>
+          </figure>
+        </div>
+        <div class="story">
+          <h4 data-i18n="lbl.problem">Le problème</h4>
+          <p data-i18n="fraud.problem">Repérer une fraude pendant que les transactions arrivent, pas le lendemain, tout en gardant l'historique pour les analyses et les audits.</p>
+          <h4 data-i18n="lbl.team">Ce que nous avons fait</h4>
+          <p data-i18n="fraud.team">Une architecture Lambda : Kafka reçoit les transactions, Spark Structured Streaming les analyse en continu (couche rapide), Spark batch recalcule sur l'historique, et MongoDB sert les résultats à un tableau de bord. Le tout tourne avec Docker, et des manifestes Kubernetes préparent le passage à l'échelle.</p>
+          <h4 data-i18n="lbl.me">Ce que j'ai fait</h4>
+          <p data-i18n="fraud.me">Le pipeline Kafka, Spark et MongoDB qui alimente la détection d'anomalies.</p>
+          <h4 data-i18n="lbl.result">Résultat</h4>
+          <p data-i18n="fraud.result">Sur un poste de développement (16 Go, 8 cœurs, Spark en mode local), pendant plus d'une heure à 10 transactions par seconde : latence de bout en bout d'environ 2 à 3 s, environ 95 % de fraudes détectées sur les données simulées du projet, environ 3 % de faux positifs, aucune perte de données.</p>
+          <p class="limit" data-i18n="fraud.limit">Limite : le système n'a pas été testé sur un vrai cluster distribué, et le débit mesuré est celui du générateur (10 par seconde).</p>
+        </div>
+        <p class="links">
+          <a href="https://github.com/ultimatoros-hash/fraud-detection-pipeline" target="_blank" rel="noopener" data-i18n="fraud.repo">Code sur GitHub</a>
+          <a href="https://www.researchgate.net/publication/415631148_Milestone_Project_Report_Big_Data_Storage_and_Processing_Real-Time_Fraud_Detection_on_Worldwide_Transactions_using_Lambda_Architecture" target="_blank" rel="noopener" data-i18n="fraud.report">Rapport (ResearchGate)</a>
+        </p>
+      </article>
+
+      <p class="more" data-i18n="more.text">D'autres projets seront ajoutés ici.</p>
+    </section>
+
+    <section id="parcours">
+      <h2 data-i18n="path.title">Parcours</h2>
+      <ol class="timeline">
+        <li><h3 data-i18n="path.freelance.t">Développeur web freelance</h3><p class="meta" data-i18n="path.freelance.m">Juin 2023 – aujourd'hui · Paris</p><p data-i18n="path.freelance.d">Applications full-stack (Python, JavaScript, React, Node.js, PostgreSQL) : recueil du besoin, conception, déploiement et maintenance.</p></li>
+        <li><h3 data-i18n="path.hust.t">Semestre d'échange, HUST, Hanoï</h3><p class="meta" data-i18n="path.hust.m">Sept. 2025 – févr. 2026</p><p data-i18n="path.hust.d">Informatique : science des données, Big Data, Machine Learning, cryptographie.</p></li>
+        <li><h3 data-i18n="path.ipsa.t">Diplôme d'ingénieur, IPSA</h3><p class="meta" data-i18n="path.ipsa.m">2021 – 2027</p><p data-i18n="path.ipsa.d">Espace, lanceurs et satellites : astrophysique, instrumentation, systèmes spatiaux, réseaux et télécommunications, méthodes numériques, systèmes de commande.</p></li>
+        <li><h3 data-i18n="path.jobs.t">Postes à temps partiel</h3><p class="meta" data-i18n="path.jobs.m">Depuis juillet 2022</p><p data-i18n="path.jobs.d">Agent d'accueil chez ARPAVIE (depuis juin 2023) ; employé polyvalent chez Auchan (juillet 2022 – octobre 2023).</p></li>
+      </ol>
+
+      <h2 class="sub" data-i18n="skills.title">Compétences</h2>
+      <dl class="skills">
+        <div><dt data-i18n="skills.ml">Machine Learning / IA</dt><dd>Scikit-learn, XGBoost, TensorFlow, Keras, PyTorch, Deep Learning, K-Means, DBSCAN, SHAP, LIME, Grad-CAM</dd></div>
+        <div><dt data-i18n="skills.data">Science des données</dt><dd>Pandas, NumPy, SciPy, Matplotlib, Plotly</dd></div>
+        <div><dt data-i18n="skills.big">Big Data / Bases de données</dt><dd>Apache Spark, Apache Kafka, PostgreSQL, MongoDB</dd></div>
+        <div><dt data-i18n="skills.tools">Programmation et outils</dt><dd>Python, SQL, Git, Docker, Streamlit, FastAPI</dd></div>
+      </dl>
+    </section>
+
+    <section id="contact">
+      <h2 data-i18n="contact.title">Contact</h2>
+      <p class="lead" data-i18n="contact.lead">Un stage à me proposer, ou une question sur un projet ? Écrivez-moi.</p>
+      <ul class="contact">
+        <li><a href="mailto:yanis.gaoui@ipsa.fr">yanis.gaoui@ipsa.fr</a></li>
+        <li><a href="tel:+33650107453">+33 6 50 10 74 53</a></li>
+        <li><a href="https://www.linkedin.com/in/yanis-gaoui-491a37198/" target="_blank" rel="noopener">linkedin.com/in/yanis-gaoui-491a37198</a></li>
+        <li><a href="https://github.com/ultimatoros-hash" target="_blank" rel="noopener">github.com/ultimatoros-hash</a></li>
+        <li><a href="assets/GAOUI_Yanis_Resume_Space_FR.pdf" download data-i18n="contact.cv">CV en français (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog id="zoom"></dialog>
   <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>

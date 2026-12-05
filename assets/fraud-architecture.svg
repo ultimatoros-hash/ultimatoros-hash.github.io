@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Space Grotesk, Arial, sans-serif" font-size="15">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#14213d"/>
+    </marker>
+  </defs>
+  <rect width="760" height="300" fill="#f3f1ec"/>
+  <g fill="#fff" stroke="#14213d" stroke-width="2">
+    <rect x="20" y="115" width="130" height="70"/>
+    <rect x="200" y="115" width="110" height="70"/>
+    <rect x="370" y="40" width="190" height="70"/>
+    <rect x="370" y="190" width="190" height="70"/>
+    <rect x="610" y="115" width="130" height="70"/>
+  </g>
+  <g fill="#14213d" text-anchor="middle">
+    <text x="85" y="145" font-weight="700">Transactions</text>
+    <text x="85" y="167" font-size="13">generator</text>
+    <text x="255" y="156" font-weight="700">Kafka</text>
+    <text x="465" y="70" font-weight="700">Spark Streaming</text>
+    <text x="465" y="92" font-size="13">speed layer</text>
+    <text x="465" y="220" font-weight="700">Spark batch</text>
+    <text x="465" y="242" font-size="13">batch layer</text>
+    <text x="675" y="145" font-weight="700">MongoDB</text>
+    <text x="675" y="167" font-size="13">serving layer</text>
+  </g>
+  <g stroke="#14213d" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M150 150H198"/>
+    <path d="M310 135L368 85"/>
+    <path d="M310 165L368 215"/>
+    <path d="M560 75L608 130"/>
+    <path d="M560 225L608 170"/>
+  </g>
+  <text x="675" y="215" text-anchor="middle" fill="#e4572e" font-weight="700" font-size="14">Dashboard</text>
+  <path d="M675 187V198" stroke="#e4572e" stroke-width="2" marker-end="url(#a)"/>
+</svg>

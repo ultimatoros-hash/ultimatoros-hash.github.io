@@ -32,5 +32,17 @@
     var b = document.getElementById("lang-" + l);
     if (b) b.addEventListener("click", function () { setLang(l); });
   });
+  var dlg = document.getElementById("zoom");
+  document.querySelectorAll("img.zoom").forEach(function (img) {
+    img.addEventListener("click", function () {
+      var big = document.createElement("img");
+      big.src = img.src;
+      big.alt = img.alt;
+      dlg.replaceChildren(big);
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener("click", function () { dlg.close(); });
+
   setLang(initialLang());
 })();

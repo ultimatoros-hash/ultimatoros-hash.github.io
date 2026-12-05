@@ -2,6 +2,7 @@
 import pathlib
 import re
 import sys
+from html import unescape
 
 ROOT = pathlib.Path(__file__).parent
 
@@ -14,6 +15,11 @@ def read(name):
 def keys(lang):
     m = re.search(r"\b%s\s*:\s*\{(.*?)\n  \}" % lang, read("i18n.js"), re.S)
     return set(re.findall(r'^\s*"([^"]+)"\s*:', m.group(1), re.M)) if m else set()
+
+
+def fr_block():
+    m = re.search(r"\bfr\s*:\s*\{(.*?)\n  \}", read("i18n.js"), re.S)
+    return m.group(1) if m else ""
 
 
 def used_keys(html):
@@ -44,6 +50,15 @@ def main():
     for tag in re.findall(r"<a\b[^>]*>", html):
         if 'target="_blank"' in tag and 'rel="noopener"' not in tag:
             fails.append("target=_blank without rel=noopener: %s" % tag[:60])
+    fr_vals = dict(re.findall(r'^\s*"([^"]+)":\s*"(.*)",?\s*$', fr_block(), re.M))
+    for tag, key, text in re.findall(r'<(\w+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>([^<]*)</\1>', html):
+        if key in fr_vals and unescape(text).strip() != fr_vals[key]:
+            fails.append("HTML text differs from fr value for %s" % key)
+    for tag in re.findall(r"<img\b[^>]*>", html):
+        k = re.search(r'data-i18n-alt="([^"]+)"', tag)
+        a = re.search(r'\balt="([^"]*)"', tag)
+        if k and a and k.group(1) in fr_vals and unescape(a.group(1)) != fr_vals[k.group(1)]:
+            fails.append("img alt differs from fr value for %s" % k.group(1))
     for bad in ("8 000", "8000", "Group 17"):
         if bad in html or bad in i18n:
             fails.append("forbidden claim present: %s" % bad)
