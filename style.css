@@ -76,6 +76,7 @@ figcaption { font-size: 14px; color: var(--soft); margin-top: 6px; }
 .others article { background: rgba(255,255,255,.75); border: 1px solid var(--line); padding: 18px 20px; }
 .others h4 { margin: 0 0 6px; font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--ink); }
 .others p { margin: 0 0 10px; }
+.others .meta { margin: 0 0 8px; }
 .others .chips { margin: 0; }
 h3.sub { font-size: 28px; margin: 40px 0 16px; }
 .more { border: 1px dashed var(--line); padding: 16px 20px; color: var(--soft); }
